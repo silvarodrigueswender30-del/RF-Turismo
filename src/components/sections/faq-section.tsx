@@ -9,7 +9,7 @@ import { CTAButton } from "@/components/ui/cta-button";
 
 const faqs = [
   {
-    question: "Preciso levar crianças pequenas? Elas pagam passeio inteiro?",
+    question: "Posso levar crianças pequenas? Elas pagam passeio inteiro?",
     answer:
       "Crianças são bem-vindas a bordo! A taxa de embarque (R$30,00) se aplica normalmente — consulte condições especiais para crianças pequenas direto no WhatsApp.",
   },
@@ -161,7 +161,7 @@ export function FaqSection() {
               Ainda tem dúvidas? Fale diretamente com nossa equipe.
             </p>
             <CTAButton
-              href="https://wa.me/5512996125606"
+              href="https://wa.me/5512996125606?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20os%20passeios%20de%20lancha%20em%20Ubatuba."
               variant="on-light"
             >
               Tirar dúvidas no WhatsApp

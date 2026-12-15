@@ -58,17 +58,12 @@ export function FooterSection() {
       >
         <Image
           src="/images/hero-2.avif"
-          alt="Vista panorâmica do mar - RF Turismo"
+          alt=""
+          aria-hidden="true"
           fill
-          className="object-cover object-center hidden md:block"
-          quality={80}
-        />
-        <Image
-          src="/images/hero-2.avif"
-          alt="Vista panorâmica do mar - RF Turismo"
-          fill
-          className="object-cover object-center block md:hidden"
-          quality={80}
+          sizes="100vw"
+          className="object-cover object-center"
+          quality={75}
         />
         <div
           className="absolute inset-0"
@@ -149,11 +144,11 @@ export function FooterSection() {
               <div className="font-sans text-slate-300 space-y-4 text-sm sm:text-base">
                 <p className="leading-relaxed flex items-start gap-2">
                   <span>📍</span>
-                  <span>Av. Leovegildo Dias Vieira, 810 — Itaguá, Ubatuba/SP</span>
+                  <span>Av. Leovigildo Dias Vieira, 810 — Itaguá, Ubatuba/SP, 11688-600</span>
                 </p>
                 <p className="flex items-center gap-2">
                   <span>📱</span>
-                  <a href="https://wa.me/5512996125606" className="hover:text-sky-400 transition-colors duration-200">
+                  <a href="https://wa.me/5512996125606?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20passeios%20de%20lancha%20em%20Ubatuba." target="_blank" rel="noopener noreferrer" className="hover:text-sky-400 transition-colors duration-200">
                     (12) 99612-5606
                   </a>
                 </p>
@@ -179,7 +174,7 @@ export function FooterSection() {
               </h3>
               <div className="w-full aspect-video rounded-2xl border border-white/15 bg-[#0B1D2E] p-2 shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
                 <iframe
-                  src="https://maps.google.com/maps?q=Av.%20Leovegildo%20Dias%20Vieira%2C%20810%20-%20Itagu%C3%A1%2C%20Ubatuba%20-%20SP%2C%2011680-000&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  src="https://maps.google.com/maps?q=Av.%20Leovigildo%20Dias%20Vieira%2C%20810%20-%20Itagu%C3%A1%2C%20Ubatuba%20-%20SP%2C%2011688-600&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="100%"
                   style={{ border: 0, filter: "grayscale(15%) brightness(0.95)", borderRadius: "12px" }}

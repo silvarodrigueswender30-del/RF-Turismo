@@ -91,7 +91,7 @@ export const TestimonialSection = ({
   }, [handleObserver]);
 
   return (
-    <section className="w-full py-16 sm:py-24 relative">
+    <section id="frota" className="w-full py-16 sm:py-24 relative scroll-mt-24">
       {/* Gradiente na parte inferior para transicionar suavemente (branco -> transparente subindo), 
           unindo com a máscara superior branca da seção de Galeria logo abaixo */}
       <div 

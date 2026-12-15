@@ -79,7 +79,7 @@ export function HeroSection() {
                 </nav>
             </header>
 
-            <main>
+            <div className="hero-wrapper">
                 <section className="relative min-h-[90vh] flex items-center">
                     {/* Imagem de Fundo cobrindo toda a seção */}
                     <img 
@@ -117,7 +117,7 @@ export function HeroSection() {
 
                                             <div className="md:pr-1.5 lg:pr-0">
                                                 <Button
-                                                    aria-label="submit"
+                                                    aria-hidden="true"
                                                     asChild
                                                 >
                                                     <div>
@@ -153,7 +153,7 @@ export function HeroSection() {
                         </div>
                     </div>
                 </section>
-            </main>
+            </div>
         </>
     )
 }

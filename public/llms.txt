@@ -1,0 +1,23 @@
+# RF Turismo Ubatuba — Passeios de Lancha
+
+> Operadora náutica em Ubatuba (Litoral Norte de São Paulo) especializada em passeios de lancha privativos e compartilhados pelas ilhas e praias mais preservadas da região, com frota própria, tripulação habilitada pela Marinha e credenciamento oficial para desembarque na Ilha das Couves.
+
+## Informações Oficiais (NAP)
+- **Nome:** RF Turismo Ubatuba - Passeios de Lancha
+- **Site oficial:** https://rfpasseiosdelanchaubatuba.com.br/
+- **Endereço de embarque:** Av. Leovigildo Dias Vieira, 810 - Itaguá, Ubatuba - SP, CEP 11688-600
+- **Telefone / WhatsApp:** +55 (12) 99612-5606 (https://wa.me/5512996125606)
+- **Instagram:** https://www.instagram.com/rfturismoubatuba/
+- **Horário de atendimento:** Segunda a domingo, das 08:00 às 22:00
+- **Avaliação no Google:** 5,0 estrelas com 119 avaliações verificadas
+
+## Serviços e Diferenciais
+- Passeios de lancha **privativos** (roteiro e ritmo personalizados para casais, famílias e grupos) e **compartilhados** (reserva por assento em roteiro fixo).
+- **Credenciamento oficial para desembarque na Ilha das Couves** (disponível no Roteiro Norte Completo, sujeito à disponibilidade).
+- Roteiros de **3h** (Norte Express) e **6h** (Norte Completo e Sul Completo), passando por destinos como Ilha das Couves e Ilha Anchieta.
+- Frota própria revisada (Triton 26, Ventura 24 e Ventura 20) com marinheiros credenciados pela Marinha e coletes salva-vidas.
+
+## Páginas e Recursos
+- [Página Principal](https://rfpasseiosdelanchaubatuba.com.br/): Apresentação da frota, roteiros, valores, galeria, depoimentos, FAQ e reserva direta via WhatsApp.
+- [Versão Completa para Motores de IA (llms-full.txt)](https://rfpasseiosdelanchaubatuba.com.br/llms-full.txt): Detalhamento completo de perguntas frequentes, embarque, segurança e serviços.
+- [Sitemap XML](https://rfpasseiosdelanchaubatuba.com.br/sitemap.xml)

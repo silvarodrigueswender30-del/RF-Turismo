@@ -86,8 +86,8 @@ export function AnimatedTestimonials({
   return (
     <section
       ref={sectionRef}
-      id="testimonials"
-      className={`py-24 overflow-hidden ${className || ""}`}
+      id="depoimentos"
+      className={`py-24 overflow-hidden scroll-mt-24 ${className || ""}`}
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         <motion.div

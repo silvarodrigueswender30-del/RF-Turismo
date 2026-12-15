@@ -18,11 +18,13 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <HeroSection />
+      <main id="conteudo-principal" className="flex flex-col flex-1">
       <section className="relative overflow-hidden w-full py-8 md:py-10 flex items-center -mt-px">
         {/* Imagem de Fundo alinhada do topo para parecer extensão da hero */}
         <img 
           src="/images/logos-3.avif" 
-          alt="Logos Background" 
+          alt="" 
+          aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover object-bottom z-0"
         />
         {/* Overlay que começa com a mesma escuridão do rodapé da hero (0.55)
@@ -73,6 +75,7 @@ export default function Home() {
         <FaqSection />
         <AnimatedTestimonialsBasic />
       </div>
+      </main>
       <FooterSection />
     </div>
   );

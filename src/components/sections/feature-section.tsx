@@ -107,7 +107,7 @@ export function FeatureSection() {
 
             {/* CTA — cor corrigida: indigo → deep-teal do design system */}
             <a
-              href="https://wa.me/5512996125606"
+              href="https://wa.me/5512996125606?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20um%20passeio%20de%20lancha%20com%20a%20RF%20Turismo."
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center gap-2 mt-6 text-[#0C6478] hover:text-[#1D7DA3] transition font-medium font-sans text-sm"
