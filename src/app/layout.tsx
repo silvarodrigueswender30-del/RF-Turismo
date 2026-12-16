@@ -57,10 +57,10 @@ export const metadata: Metadata = {
     siteName: "RF Turismo Ubatuba",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-rf-logo.png",
         width: 1200,
         height: 630,
-        alt: "RF Turismo Ubatuba — Passeio de Lancha em Ubatuba",
+        alt: "RF Turismo Ubatuba — Passeios Náuticos",
       },
     ],
     locale: "pt_BR",
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
     title: "RF Turismo Ubatuba — Passeios de Lancha em Ubatuba",
     description:
       "Passeios exclusivos de lancha nas ilhas mais bonitas de Ubatuba. Operadora credenciada para desembarque na Ilha das Couves.",
-    images: ["/og-image.jpg"],
+    images: ["/og-rf-logo.png"],
   },
   other: {
     "geo.region": "BR-SP",
@@ -99,7 +99,7 @@ const jsonLd = {
       name: "RF Turismo Ubatuba - Passeios de Lancha",
       alternateName: "RF Turismo",
       url: SITE_URL,
-      image: `${SITE_URL}/og-image.jpg`,
+      image: `${SITE_URL}/og-rf-logo.png`,
       logo: `${SITE_URL}/images/logo-rf-sv1.svg`,
       telephone: "+55-12-99612-5606",
       priceRange: "$$",
