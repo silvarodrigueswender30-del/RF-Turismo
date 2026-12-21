@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Marquee } from '@/components/ui/marquee'
+import { LogoMarquee } from '@/components/sections/logo-marquee'
 
 const heroDesktopSlides = [
     {
@@ -114,8 +115,8 @@ export function HeroSection() {
             </header>
 
             <div className="hero-wrapper">
-                <section className="relative min-h-[100svh] lg:min-h-[90vh] flex items-end lg:items-center overflow-hidden bg-[#06242E]">
-                    {/* Fundo Desktop: 3 imagens da Triton 26 com crossfade suave */}
+                <section className="relative min-h-[100svh] flex flex-col justify-between overflow-hidden bg-[#06242E]">
+                    {/* Fundo Desktop: 3 imagens da Triton 26 cobrindo Hero + faixa de Destinos como uma única imagem */}
                     <div className="hidden md:block absolute inset-0 z-0" aria-hidden="true">
                         {heroDesktopSlides.map((slide, idx) => (
                             <img
@@ -132,7 +133,7 @@ export function HeroSection() {
                         ))}
                     </div>
 
-                    {/* Fundo Mobile: 3 imagens verticais dedicadas com crossfade suave */}
+                    {/* Fundo Mobile: 3 imagens verticais dedicadas cobrindo Hero + faixa de Destinos sem corte */}
                     <div className="block md:hidden absolute inset-0 z-0" aria-hidden="true">
                         {heroMobileSlides.map((slide, idx) => (
                             <img
@@ -146,17 +147,18 @@ export function HeroSection() {
                         ))}
                     </div>
 
-                    {/* Scrim localizado: no mobile protege topo e base sem escurecer a lancha; no desktop protege a coluna esquerda */}
+                    {/* Scrim localizado contínuo: protege topo/base no mobile e coluna esquerda + barra inferior no desktop */}
                     <div
                         aria-hidden="true"
-                        className="absolute inset-0 z-0 md:hidden bg-[linear-gradient(to_bottom,rgba(6,36,46,0.68)_0%,rgba(6,36,46,0.12)_32%,rgba(6,36,46,0.18)_58%,rgba(6,36,46,0.86)_100%)]"
+                        className="absolute inset-0 z-0 md:hidden bg-[linear-gradient(to_bottom,rgba(6,36,46,0.68)_0%,rgba(6,36,46,0.12)_30%,rgba(6,36,46,0.16)_54%,rgba(6,36,46,0.84)_88%,rgba(6,36,46,0.92)_100%)]"
                     />
                     <div
                         aria-hidden="true"
-                        className="hidden md:block absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(6,36,46,0.82)_0%,rgba(6,36,46,0.44)_44%,rgba(6,36,46,0.06)_74%),linear-gradient(to_top,rgba(6,36,46,0.60)_0%,rgba(6,36,46,0)_45%)]"
+                        className="hidden md:block absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(6,36,46,0.82)_0%,rgba(6,36,46,0.44)_44%,rgba(6,36,46,0.06)_74%),linear-gradient(to_top,rgba(6,36,46,0.74)_0%,rgba(6,36,46,0.42)_18%,rgba(6,36,46,0)_44%)]"
                     />
 
-                    <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pt-28 pb-10 lg:pt-24 lg:pb-16">
+                    {/* Conteúdo principal da Hero */}
+                    <div className="relative z-10 flex-1 flex items-end lg:items-center w-full max-w-7xl mx-auto px-6 md:px-12 pt-28 pb-8 lg:pt-28 lg:pb-12">
                         <div className="lg:flex lg:items-end lg:justify-between lg:gap-12">
                             {/* Texto Principal à Esquerda — enxuto, legível no mobile e cravado de SEO */}
                             <div className="mx-auto max-w-xl text-left lg:ml-0 lg:w-1/2 text-white">
@@ -220,6 +222,11 @@ export function HeroSection() {
                                 </div>
                             </div>
                         </div>
+                    </div>
+
+                    {/* Faixa de Destinos integrada ao mesmo fundo contínuo da Hero (sem corte) */}
+                    <div className="relative z-10 w-full border-t border-white/10 bg-[#06242E]/25 py-5 md:py-7 backdrop-blur-[2px]">
+                        <LogoMarquee />
                     </div>
                 </section>
             </div>
