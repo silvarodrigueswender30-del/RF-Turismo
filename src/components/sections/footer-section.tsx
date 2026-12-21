@@ -2,6 +2,7 @@
 
 import React from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { motion } from "framer-motion"
 import { MapPin, MessageCircle, Navigation, Info } from "lucide-react"
 import { FaInstagram } from "react-icons/fa"
@@ -109,7 +110,7 @@ export function FooterSection() {
                 </li>
                 <li>
                   <a href="#frota" className="hover:text-sky-400 transition-colors duration-200">
-                    Nossa Frota
+                    Nossa Lancha
                   </a>
                 </li>
                 <li>
@@ -192,20 +193,35 @@ export function FooterSection() {
           {/* RODAPÉ SECUNDÁRIO */}
           <motion.div
             variants={itemVariants}
-            className="pt-8 mt-4 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/50 font-sans"
+            className="pt-8 mt-4 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/65 font-sans"
           >
-            <p className="text-center md:text-left w-full md:w-auto leading-relaxed">
-              © {new Date().getFullYear()} RF Turismo — Todos os direitos reservados. Passeios sujeitos às condições do mar e clima.
-            </p>
-            <span className="text-xs opacity-60 shrink-0">
-              Desenvolvido por{" "}
-              <a 
-                href="https://www.offdata.digital/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="hover:underline hover:text-sky-400 transition-colors"
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-1.5 text-center md:text-left leading-relaxed">
+              <p>
+                © {new Date().getFullYear()} RF Turismo — Todos os direitos reservados. Passeios sujeitos às condições do mar e clima.
+              </p>
+              <span className="hidden sm:inline text-white/25">|</span>
+              <Link
+                href="/politica-de-privacidade"
+                className="underline underline-offset-2 hover:text-[#F2A463] transition-colors"
               >
-                Off-Data
+                Política de Privacidade
+              </Link>
+              <Link
+                href="/termos-de-uso"
+                className="underline underline-offset-2 hover:text-[#F2A463] transition-colors"
+              >
+                Termos &amp; Regras de Embarque
+              </Link>
+            </div>
+            <span className="text-xs opacity-80 shrink-0">
+              Desenvolvido por{" "}
+              <a
+                href="https://www.offdata.digital/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#F2A463] font-semibold hover:underline transition-colors"
+              >
+                Off Data
               </a>
             </span>
           </motion.div>
