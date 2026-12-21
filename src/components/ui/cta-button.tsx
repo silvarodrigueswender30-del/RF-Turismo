@@ -6,7 +6,7 @@ import { motion } from "framer-motion"
 import { ChevronRight } from "lucide-react"
 import { cn } from "@/lib/utils"
 
-type Variant = "on-light" | "on-dark" | "secondary-light" | "secondary-dark"
+type Variant = "on-light" | "on-dark" | "secondary-light" | "secondary-dark" | "accent"
 
 interface CTAButtonProps {
   href: string
@@ -18,19 +18,22 @@ interface CTAButtonProps {
 
 const variantStyles: Record<Variant, string> = {
   "on-light":
-    "bg-[#0B1D2E] text-white hover:bg-[#1F6FA3]",
+    "bg-[#C86428] text-white hover:bg-[#B0531C] shadow-md shadow-[#C86428]/20",
   "on-dark":
-    "bg-white text-[#0B1D2E] hover:bg-[#EEF2F8]",
+    "bg-[#C86428] text-white hover:bg-[#D97434] shadow-md shadow-black/25",
+  "accent":
+    "bg-[#C86428] text-white hover:bg-[#B0531C] shadow-md shadow-[#C86428]/25",
   "secondary-light":
-    "bg-transparent text-[#0B1D2E] border border-[#0B1D2E]/30 hover:bg-[#0B1D2E]/5",
+    "bg-transparent text-[#0B2530] border border-[#0B2530]/30 hover:bg-[#0B2530]/5",
   "secondary-dark":
     "bg-transparent text-white border border-white/40 hover:bg-white/10",
 }
 
 const chevronStyles: Record<Variant, string> = {
   "on-light": "text-white",
-  "on-dark": "text-[#0B1D2E]",
-  "secondary-light": "text-[#0B1D2E]",
+  "on-dark": "text-white",
+  "accent": "text-white",
+  "secondary-light": "text-[#0B2530]",
   "secondary-dark": "text-white",
 }
 

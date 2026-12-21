@@ -118,8 +118,8 @@ export function TestimonialSectionDemo() {
 
             {/* Selo superior discreto */}
             <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#06242E]/75 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md border border-white/15">
-                <Users className="h-3.5 w-3.5 text-[#2FB8D9]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#06242E]/80 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md border border-[#F2A463]/30">
+                <Users className="h-3.5 w-3.5 text-[#F2A463]" aria-hidden="true" />
                 <span>Até 11 lugares · 250 HP</span>
               </span>
               <span className="rounded-full bg-[#06242E]/65 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md">
@@ -130,7 +130,7 @@ export function TestimonialSectionDemo() {
             {/* Legenda + seletores de ângulo na base */}
             <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-6 z-10 flex flex-col gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7BE2F6]">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F2A463]">
                   Triton 26 · RF Turismo Ubatuba
                 </p>
                 <p className="font-heading text-xl sm:text-2xl font-light text-white">
@@ -150,7 +150,7 @@ export function TestimonialSectionDemo() {
                       onClick={() => setActiveSlide(idx)}
                       className={`cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition-all ${
                         isActive
-                          ? "bg-[#2FB8D9] text-[#06242E] font-semibold shadow-sm"
+                          ? "bg-[#C86428] text-white font-semibold shadow-sm"
                           : "bg-white/15 text-white/85 hover:bg-white/25 backdrop-blur-md"
                       }`}
                     >
@@ -216,10 +216,10 @@ export function TestimonialSectionDemo() {
             >
               <div>
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 text-[#2FB8D9]">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-[#C86428]/20 border border-[#F2A463]/30 text-[#F2A463]">
                     <Compass className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#7BE2F6]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#F2A463]">
                     Seu passeio, seu ritmo
                   </span>
                 </div>

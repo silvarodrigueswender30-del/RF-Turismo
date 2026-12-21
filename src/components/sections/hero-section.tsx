@@ -102,7 +102,7 @@ export function HeroSection() {
                                     <Button
                                         asChild
                                         size="sm"
-                                        className="bg-[#2FB8D9] text-white hover:bg-[#1D7DA3] border-none font-medium h-10 px-6 rounded-full transition-colors">
+                                        className="bg-[#C86428] text-white hover:bg-[#B0531C] border-none font-medium h-10 px-6 rounded-full shadow-md shadow-[#C86428]/25 transition-colors">
                                         <Link href="https://wa.me/5512996125606?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20um%20passeio%20na%20lancha%20Triton%2026.">
                                             <span>Falar no WhatsApp</span>
                                         </Link>
@@ -147,68 +147,73 @@ export function HeroSection() {
                         ))}
                     </div>
 
-                    {/* Scrim localizado contínuo: protege topo/base no mobile e coluna esquerda + barra inferior no desktop */}
+                    {/* Scrim localizado contínuo: no mobile protege topo (texto) e base (CTA + destinos), deixando a lancha 100% livre no centro */}
                     <div
                         aria-hidden="true"
-                        className="absolute inset-0 z-0 md:hidden bg-[linear-gradient(to_bottom,rgba(6,36,46,0.68)_0%,rgba(6,36,46,0.12)_30%,rgba(6,36,46,0.16)_54%,rgba(6,36,46,0.84)_88%,rgba(6,36,46,0.92)_100%)]"
+                        className="absolute inset-0 z-0 md:hidden bg-[linear-gradient(to_bottom,rgba(6,36,46,0.78)_0%,rgba(6,36,46,0.52)_28%,rgba(6,36,46,0.06)_44%,rgba(6,36,46,0.06)_68%,rgba(6,36,46,0.82)_86%,rgba(6,36,46,0.92)_100%)]"
                     />
                     <div
                         aria-hidden="true"
                         className="hidden md:block absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(6,36,46,0.82)_0%,rgba(6,36,46,0.44)_44%,rgba(6,36,46,0.06)_74%),linear-gradient(to_top,rgba(6,36,46,0.74)_0%,rgba(6,36,46,0.42)_18%,rgba(6,36,46,0)_44%)]"
                     />
 
-                    {/* Conteúdo principal da Hero */}
-                    <div className="relative z-10 flex-1 flex items-end lg:items-center w-full max-w-7xl mx-auto px-6 md:px-12 pt-28 pb-8 lg:pt-28 lg:pb-12">
-                        <div className="lg:flex lg:items-end lg:justify-between lg:gap-12">
-                            {/* Texto Principal à Esquerda — enxuto, legível no mobile e cravado de SEO */}
-                            <div className="mx-auto max-w-xl text-left lg:ml-0 lg:w-1/2 text-white">
-                                <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#06242E]/55 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#9FE6F5] backdrop-blur-md">
-                                    <span>Itaguá · Ubatuba</span>
-                                    <span aria-hidden="true">•</span>
-                                    <span>Lancha para até 11 pessoas</span>
-                                </p>
+                    {/* Conteúdo principal da Hero: no mobile texto no topo + lancha livre no meio + CTA na base */}
+                    <div className="relative z-10 flex-1 flex flex-col justify-between lg:flex-row lg:items-center w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-6 lg:pt-28 lg:pb-12">
+                        <div className="flex flex-1 flex-col justify-between lg:flex-row lg:items-end lg:justify-between lg:gap-12 w-full">
+                            {/* Texto Principal à Esquerda (split topo/base no mobile, agrupado no desktop) */}
+                            <div className="flex flex-1 flex-col justify-between lg:flex-none mx-auto w-full max-w-xl text-left lg:ml-0 lg:w-1/2 text-white">
+                                {/* Bloco Superior: badge + H1 + subtítulo (acima da lancha no mobile) */}
+                                <div>
+                                    <p className="inline-flex items-center gap-2 rounded-full border border-[#F2A463]/35 bg-[#06242E]/65 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#F7D7BA] backdrop-blur-md">
+                                        <span className="h-1.5 w-1.5 rounded-full bg-[#E58E3C]" aria-hidden="true" />
+                                        <span>Itaguá · Ubatuba</span>
+                                        <span aria-hidden="true">•</span>
+                                        <span>Lancha para até 11 pessoas</span>
+                                    </p>
 
-                                <h1 className="mt-4 font-heading text-balance text-3xl sm:text-4xl font-light tracking-[-0.025em] leading-[1.06] md:text-5xl xl:text-6xl drop-shadow-lg">
-                                    Passeio de Lancha Privativo em Ubatuba
-                                </h1>
+                                    <h1 className="mt-3.5 font-heading text-balance text-3xl sm:text-4xl font-light tracking-[-0.025em] leading-[1.06] md:text-5xl xl:text-6xl drop-shadow-lg">
+                                        Passeio de Lancha Privativo em Ubatuba
+                                    </h1>
 
-                                <p className="mt-4 sm:mt-6 text-base sm:text-lg leading-relaxed text-white/90 drop-shadow-md max-w-lg">
-                                    Roteiros exclusivos para Ilha das Couves e Ilha Anchieta a bordo da nossa lancha Triton 26.
-                                    <span className="hidden sm:inline">
-                                        {" "}Saída do Itaguá com marinheiro habilitado e credenciamento oficial para desembarque.
-                                    </span>
-                                </p>
-
-                                <div className="mt-6 sm:mt-8 max-w-sm">
-                                    <Link
-                                        href="https://wa.me/5512996125606?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20datas%20e%20valores%20do%20passeio%20de%20lancha%20em%20Ubatuba."
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="bg-white/15 backdrop-blur-md hover:bg-white/25 transition-colors relative grid grid-cols-[1fr_auto] items-center rounded-[1rem] border border-white/25 pr-1 shadow-xl group h-14"
-                                    >
-                                        <MessageCircle className="text-white absolute inset-y-0 left-4 sm:left-5 my-auto size-5" />
-
-                                        <div className="w-full bg-transparent pl-11 sm:pl-12 text-left text-sm sm:text-base text-white font-medium">
-                                            Reservar pelo WhatsApp
-                                        </div>
-
-                                        <div className="md:pr-1.5 lg:pr-0">
-                                            <Button aria-hidden="true" asChild>
-                                                <div>
-                                                    <span className="hidden md:block">Reservar</span>
-                                                    <SendHorizonal
-                                                        className="relative mx-auto size-5 md:hidden"
-                                                        strokeWidth={2}
-                                                    />
-                                                </div>
-                                            </Button>
-                                        </div>
-                                    </Link>
+                                    <p className="mt-3 sm:mt-5 text-[15px] sm:text-lg leading-relaxed text-white/90 drop-shadow-md max-w-lg">
+                                        Roteiros exclusivos para Ilha das Couves e Ilha Anchieta a bordo da nossa lancha Triton 26.
+                                        <span className="hidden sm:inline">
+                                            {" "}Saída do Itaguá com marinheiro habilitado e credenciamento oficial para desembarque.
+                                        </span>
+                                    </p>
                                 </div>
 
-                                <p className="mt-4 text-xs sm:text-sm text-white/80 font-sans tracking-wide">
-                                    Ilha das Couves · Ilha Anchieta · Privativo ou Compartilhado
-                                </p>
+                                {/* Bloco Inferior: botão CTA em cobre náutico + destinos (ancorado na base no mobile) */}
+                                <div className="mt-auto pt-44 sm:pt-48 lg:pt-0 lg:mt-8">
+                                    <div className="max-w-sm">
+                                        <Link
+                                            href="https://wa.me/5512996125606?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20datas%20e%20valores%20do%20passeio%20de%20lancha%20em%20Ubatuba."
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="bg-[#06242E]/55 backdrop-blur-md hover:bg-[#06242E]/75 transition-colors relative grid grid-cols-[1fr_auto] items-center rounded-full border border-[#F2A463]/40 pr-1.5 shadow-xl group h-14"
+                                        >
+                                            <MessageCircle className="text-[#F2A463] absolute inset-y-0 left-5 my-auto size-5" />
+
+                                            <div className="w-full bg-transparent pl-12 text-left text-sm sm:text-base text-white font-medium">
+                                                Reservar pelo WhatsApp
+                                            </div>
+
+                                            <div>
+                                                <span className="inline-flex h-11 items-center justify-center rounded-full bg-[#C86428] px-4 sm:px-5 text-sm font-semibold text-white shadow-md transition-colors group-hover:bg-[#B0531C]">
+                                                    <span className="hidden md:inline">Reservar</span>
+                                                    <SendHorizonal
+                                                        className="size-4 md:hidden"
+                                                        strokeWidth={2}
+                                                    />
+                                                </span>
+                                            </div>
+                                        </Link>
+                                    </div>
+
+                                    <p className="mt-3.5 text-xs sm:text-sm text-white/80 font-sans tracking-wide">
+                                        Ilha das Couves · Ilha Anchieta · Privativo ou Compartilhado
+                                    </p>
+                                </div>
                             </div>
 
                             {/* Carrossel de Cards à Direita (apenas desktop para manter a Hero mobile limpa) */}
