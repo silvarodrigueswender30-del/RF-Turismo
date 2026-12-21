@@ -1,10 +1,43 @@
 'use client'
 import { Button } from '@/components/ui/button'
-import { ArrowRight, MessageCircle, Menu, SendHorizonal, X } from 'lucide-react'
+import { MessageCircle, Menu, SendHorizonal, X } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 import { cn } from '@/lib/utils'
 import { Marquee } from '@/components/ui/marquee'
+
+const heroDesktopSlides = [
+    {
+        src: "/images/triton/hero-desktop-1.webp",
+        alt: "Lancha Triton 26 da RF Turismo navegando em águas cristalinas de Ubatuba",
+        position: "object-center",
+    },
+    {
+        src: "/images/triton/hero-desktop-2.webp",
+        alt: "Vista lateral da lancha Triton 26 para até 11 pessoas em Ubatuba",
+        position: "object-center",
+    },
+    {
+        src: "/images/triton/hero-desktop-3.webp",
+        alt: "Cockpit espaçoso com piso teka e motor Mercury 250 HP da lancha Triton 26",
+        position: "object-center",
+    },
+]
+
+const heroMobileSlides = [
+    {
+        src: "/images/triton/hero-mobile-1.webp",
+        alt: "Vista aérea da lancha Triton 26 navegando no mar de Ubatuba",
+    },
+    {
+        src: "/images/triton/hero-mobile-2.webp",
+        alt: "Lancha Triton 26 privativa em Ubatuba com capacidade para 11 pessoas",
+    },
+    {
+        src: "/images/triton/hero-mobile-3.webp",
+        alt: "Detalhes do estofado e motor 250 HP da lancha da RF Turismo em Ubatuba",
+    },
+]
 
 const carouselCards = [
     { title: "Passeio de Lancha",     imageUrl: "/images/hero-carousel/slide-1.avif", alt: "Lancha moderna navegando em águas cristalinas em Ubatuba" },
@@ -15,7 +48,7 @@ const carouselCards = [
 ]
 
 const menuItems = [
-    { name: 'Nossa Frota', href: '#frota' },
+    { name: 'Nossa Lancha', href: '#frota' },
     { name: 'Roteiros', href: '#servicos' },
     { name: 'Valores', href: '#valores' },
     { name: 'FAQ', href: '#faq' },
@@ -41,7 +74,7 @@ export function HeroSection() {
 
                                 <button
                                     onClick={() => setMenuState(!menuState)}
-                                    aria-label={menuState == true ? 'Close Menu' : 'Open Menu'}
+                                    aria-label={menuState == true ? 'Fechar Menu' : 'Abrir Menu'}
                                     className="relative z-20 -m-2.5 -mr-4 block cursor-pointer p-2.5 lg:hidden text-white">
                                     <Menu className="group-data-[state=active]:rotate-180 group-data-[state=active]:scale-0 group-data-[state=active]:opacity-0 m-auto size-6 duration-200" />
                                     <X className="group-data-[state=active]:rotate-0 group-data-[state=active]:scale-100 group-data-[state=active]:opacity-100 absolute inset-0 m-auto size-6 -rotate-180 scale-0 opacity-0 duration-200" />
@@ -55,6 +88,7 @@ export function HeroSection() {
                                             <li key={index}>
                                                 <Link
                                                     href={item.href}
+                                                    onClick={() => setMenuState(false)}
                                                     className="text-white/80 hover:text-white block duration-150">
                                                     <span>{item.name}</span>
                                                 </Link>
@@ -68,7 +102,7 @@ export function HeroSection() {
                                         asChild
                                         size="sm"
                                         className="bg-[#2FB8D9] text-white hover:bg-[#1D7DA3] border-none font-medium h-10 px-6 rounded-full transition-colors">
-                                        <Link href="https://wa.me/5512996125606?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20um%20passeio.">
+                                        <Link href="https://wa.me/5512996125606?text=Ol%C3%A1!%20Gostaria%20de%20reservar%20um%20passeio%20na%20lancha%20Triton%2026.">
                                             <span>Falar no WhatsApp</span>
                                         </Link>
                                     </Button>
@@ -80,68 +114,103 @@ export function HeroSection() {
             </header>
 
             <div className="hero-wrapper">
-                <section className="relative min-h-[90vh] flex items-center">
-                    {/* Imagem de Fundo cobrindo toda a seção */}
-                    <img 
-                        src="/images/hero-2.avif" 
-                        alt="Background" 
-                        className="absolute inset-0 w-full h-full object-cover z-0"
-                    />
-                    {/* Overlay Escuro para legibilidade */}
+                <section className="relative min-h-[100svh] lg:min-h-[90vh] flex items-end lg:items-center overflow-hidden bg-[#06242E]">
+                    {/* Fundo Desktop: 3 imagens da Triton 26 com crossfade suave */}
+                    <div className="hidden md:block absolute inset-0 z-0" aria-hidden="true">
+                        {heroDesktopSlides.map((slide, idx) => (
+                            <img
+                                key={slide.src}
+                                src={slide.src}
+                                alt={idx === 0 ? slide.alt : ""}
+                                fetchPriority={idx === 0 ? "high" : "low"}
+                                style={{ animationDelay: `${idx * 6}s` }}
+                                className={cn(
+                                    "rf-hero-slide absolute inset-0 w-full h-full object-cover",
+                                    slide.position
+                                )}
+                            />
+                        ))}
+                    </div>
+
+                    {/* Fundo Mobile: 3 imagens verticais dedicadas com crossfade suave */}
+                    <div className="block md:hidden absolute inset-0 z-0" aria-hidden="true">
+                        {heroMobileSlides.map((slide, idx) => (
+                            <img
+                                key={slide.src}
+                                src={slide.src}
+                                alt={idx === 0 ? slide.alt : ""}
+                                fetchPriority={idx === 0 ? "high" : "low"}
+                                style={{ animationDelay: `${idx * 6}s` }}
+                                className="rf-hero-slide absolute inset-0 w-full h-full object-cover object-center"
+                            />
+                        ))}
+                    </div>
+
+                    {/* Scrim localizado: no mobile protege topo e base sem escurecer a lancha; no desktop protege a coluna esquerda */}
                     <div
-                        aria-hidden
-                        className="absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.75)_0%,rgba(0,0,0,0.35)_45%,rgba(0,0,0,0)_70%),linear-gradient(to_top,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0)_45%)]"
+                        aria-hidden="true"
+                        className="absolute inset-0 z-0 md:hidden bg-[linear-gradient(to_bottom,rgba(6,36,46,0.68)_0%,rgba(6,36,46,0.12)_32%,rgba(6,36,46,0.18)_58%,rgba(6,36,46,0.86)_100%)]"
+                    />
+                    <div
+                        aria-hidden="true"
+                        className="hidden md:block absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(6,36,46,0.82)_0%,rgba(6,36,46,0.44)_44%,rgba(6,36,46,0.06)_74%),linear-gradient(to_top,rgba(6,36,46,0.60)_0%,rgba(6,36,46,0)_45%)]"
                     />
 
-                    <div className="relative z-10 w-full px-6 md:px-12 pt-28 pb-12 lg:pt-20 lg:pb-16">
+                    <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pt-28 pb-10 lg:pt-24 lg:pb-16">
                         <div className="lg:flex lg:items-end lg:justify-between lg:gap-12">
-                            {/* Texto Principal à Esquerda */}
-                            <div className="mx-auto max-w-xl text-center lg:ml-0 lg:w-1/2 lg:text-left text-white">
+                            {/* Texto Principal à Esquerda — enxuto, legível no mobile e cravado de SEO */}
+                            <div className="mx-auto max-w-xl text-left lg:ml-0 lg:w-1/2 text-white">
+                                <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#06242E]/55 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#9FE6F5] backdrop-blur-md">
+                                    <span>Itaguá · Ubatuba</span>
+                                    <span aria-hidden="true">•</span>
+                                    <span>Lancha para até 11 pessoas</span>
+                                </p>
 
-                                <h1 className="mt-10 font-heading text-balance text-4xl font-light tracking-[-0.025em] leading-[0.98] md:text-5xl xl:text-6xl drop-shadow-lg">Sua lancha privativa para as ilhas mais desejadas de Ubatuba</h1>
-                                <p className="mt-8 text-lg text-white/90 drop-shadow-md">Roteiros exclusivos pelas ilhas e praias mais preservadas do litoral norte, a bordo de uma frota própria, com tripulação experiente e credenciamento oficial para desembarque na Ilha das Couves.</p>
+                                <h1 className="mt-4 font-heading text-balance text-3xl sm:text-4xl font-light tracking-[-0.025em] leading-[1.06] md:text-5xl xl:text-6xl drop-shadow-lg">
+                                    Passeio de Lancha Privativo em Ubatuba
+                                </h1>
 
-                                <div>
-                                    <div className="mx-auto my-10 max-w-sm lg:my-12 lg:ml-0 lg:mr-auto block">
-                                        <Link
-                                            href="https://wa.me/5512996125606?text=Ol%C3%A1!%20Gostaria%20de%20receber%20a%20tabela%20de%20valores%20e%20roteiros%20dos%20passeios%20de%20lancha."
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="bg-white/10 backdrop-blur-md hover:bg-white/20 transition-colors relative grid grid-cols-[1fr_auto] items-center rounded-[1rem] border border-white/20 pr-1 shadow-xl group h-14"
-                                        >
-                                            <MessageCircle className="text-white absolute inset-y-0 left-5 my-auto size-5" />
-                                            
-                                            <div className="w-full bg-transparent pl-12 text-left text-white font-medium">
-                                                Reservar pelo WhatsApp
-                                            </div>
+                                <p className="mt-4 sm:mt-6 text-base sm:text-lg leading-relaxed text-white/90 drop-shadow-md max-w-lg">
+                                    Roteiros exclusivos para Ilha das Couves e Ilha Anchieta a bordo da nossa lancha Triton 26.
+                                    <span className="hidden sm:inline">
+                                        {" "}Saída do Itaguá com marinheiro habilitado e credenciamento oficial para desembarque.
+                                    </span>
+                                </p>
 
-                                            <div className="md:pr-1.5 lg:pr-0">
-                                                <Button
-                                                    aria-hidden="true"
-                                                    asChild
-                                                >
-                                                    <div>
-                                                        <span className="hidden md:block">Reservar</span>
-                                                        <SendHorizonal
-                                                            className="relative mx-auto size-5 md:hidden"
-                                                            strokeWidth={2}
-                                                        />
-                                                    </div>
-                                                </Button>
-                                            </div>
-                                        </Link>
-                                    </div>
+                                <div className="mt-6 sm:mt-8 max-w-sm">
+                                    <Link
+                                        href="https://wa.me/5512996125606?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20datas%20e%20valores%20do%20passeio%20de%20lancha%20em%20Ubatuba."
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="bg-white/15 backdrop-blur-md hover:bg-white/25 transition-colors relative grid grid-cols-[1fr_auto] items-center rounded-[1rem] border border-white/25 pr-1 shadow-xl group h-14"
+                                    >
+                                        <MessageCircle className="text-white absolute inset-y-0 left-4 sm:left-5 my-auto size-5" />
 
-                                    <ul className="list-inside list-disc space-y-2">
-                                        <li>Nossa Frota</li>
-                                        <li>Ilhas de Ubatuba</li>
-                                        <li>Lancha Privativa</li>
-                                    </ul>
+                                        <div className="w-full bg-transparent pl-11 sm:pl-12 text-left text-sm sm:text-base text-white font-medium">
+                                            Reservar pelo WhatsApp
+                                        </div>
+
+                                        <div className="md:pr-1.5 lg:pr-0">
+                                            <Button aria-hidden="true" asChild>
+                                                <div>
+                                                    <span className="hidden md:block">Reservar</span>
+                                                    <SendHorizonal
+                                                        className="relative mx-auto size-5 md:hidden"
+                                                        strokeWidth={2}
+                                                    />
+                                                </div>
+                                            </Button>
+                                        </div>
+                                    </Link>
                                 </div>
+
+                                <p className="mt-4 text-xs sm:text-sm text-white/80 font-sans tracking-wide">
+                                    Ilha das Couves · Ilha Anchieta · Privativo ou Compartilhado
+                                </p>
                             </div>
-                            
-                            {/* Carrossel de Cards à Direita */}
-                            <div className="mt-16 lg:mt-0 lg:w-1/2 flex justify-end overflow-visible">
+
+                            {/* Carrossel de Cards à Direita (apenas desktop para manter a Hero mobile limpa) */}
+                            <div className="hidden lg:flex mt-16 lg:mt-0 lg:w-1/2 justify-end overflow-visible">
                                 <div className="w-full mask-image-linear-to-l overflow-visible -mr-6 lg:-mr-0">
                                     <Marquee className="[--duration:40s] [--gap:1.5rem]">
                                         {carouselCards.map((card, idx) => (
@@ -160,7 +229,7 @@ export function HeroSection() {
 
 function MarqueeCard({ card }: { card: { title: string, imageUrl: string, alt: string } }) {
     const [hasError, setHasError] = useState(false)
-    
+
     return (
         <div className="relative w-48 h-64 sm:w-56 sm:h-72 md:w-64 md:h-80 rounded-2xl overflow-hidden shadow-2xl flex-shrink-0 bg-transparent cursor-pointer group">
             {hasError ? (
@@ -168,18 +237,15 @@ function MarqueeCard({ card }: { card: { title: string, imageUrl: string, alt: s
                     <span className="text-white/50 text-sm mt-2">Imagem Indisponível</span>
                 </div>
             ) : (
-                <img 
-                    src={card.imageUrl} 
-                    alt={card.alt} 
+                <img
+                    src={card.imageUrl}
+                    alt={card.alt}
                     onError={() => setHasError(true)}
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
             )}
-            {/* Efeito decorativo interno */}
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,white/20%,transparent_70%)] pointer-events-none" />
-            {/* Gradiente base do card para texto */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none" />
-            {/* Label do card */}
             <div className="absolute bottom-4 left-4 right-4 text-white pointer-events-none">
                 <p className="font-heading font-light tracking-[-0.025em] text-sm sm:text-lg md:text-xl leading-tight drop-shadow-md group-hover:scale-105 transition-transform">
                     {card.title}
@@ -192,10 +258,10 @@ function MarqueeCard({ card }: { card: { title: string, imageUrl: string, alt: s
 const Logo = ({ className }: { className?: string }) => {
     return (
         <div className={cn("flex items-center gap-3", className)}>
-            <img 
-                src="/images/logo-rf-sv1.svg" 
-                alt="RF Turismo Logo" 
-                className="h-10 md:h-12 w-auto object-contain brightness-0 invert" 
+            <img
+                src="/images/logo-rf-sv1.svg"
+                alt="RF Turismo Logo"
+                className="h-10 md:h-12 w-auto object-contain brightness-0 invert"
             />
             <span className="font-heading font-light text-lg md:text-xl text-white tracking-[-0.025em]">
                 RF Turismo

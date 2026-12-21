@@ -9,9 +9,9 @@ import { CTAButton } from "@/components/ui/cta-button";
 
 const faqs = [
   {
-    question: "Posso levar crianças pequenas? Elas pagam passeio inteiro?",
+    question: "Posso levar crianças? Como funcionam os valores e taxas?",
     answer:
-      "Crianças são bem-vindas a bordo! A taxa de embarque (R$30,00) se aplica normalmente — consulte condições especiais para crianças pequenas direto no WhatsApp.",
+      "Crianças são muito bem-vindas a bordo! De 0 a 3 anos geralmente é cortesia; de 4 a 6 anos paga meia tarifa; a partir de 7 anos aplica-se tarifa integral. Essas condições podem ser conversadas diretamente pelo WhatsApp, dependendo da situação. A taxa de embarque (R$30,00) é informada no momento da reserva.",
   },
   {
     question: "O que está incluído no valor do passeio?",
@@ -41,7 +41,7 @@ const faqs = [
   {
     question: "Como faço para reservar?",
     answer:
-      "É simples: fale com a gente pelo WhatsApp, escolha o roteiro e a lancha, confirme a data e pronto — te passamos todos os detalhes de embarque.",
+      "É simples: fale com a gente pelo WhatsApp, escolha o roteiro e a data na nossa lancha Triton 26 (até 11 lugares) e pronto — te passamos todos os detalhes de embarque no Itaguá.",
   },
 ];
 

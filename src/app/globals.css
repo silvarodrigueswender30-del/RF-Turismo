@@ -58,3 +58,41 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Transição crossfade suave (3 imagens — Hero Desktop e Mobile) */
+@keyframes rfHeroFade3 {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  36% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  92% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.rf-hero-slide {
+  animation: rfHeroFade3 18s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-hero-slide {
+    animation: none !important;
+  }
+  .rf-hero-slide:not(:first-child) {
+    opacity: 0 !important;
+  }
+}
