@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
+import { Marquee } from '@/components/ui/marquee';
 import { LogoMarquee } from '@/components/sections/logo-marquee';
 import { Icon } from '@/components/ui/nautical-icon';
 import {
@@ -43,6 +44,14 @@ const heroMobileSlides = [
     src: '/images/triton/hero-mobile-3.webp',
     alt: 'Detalhes internos da lancha Triton 26 da RF Turismo em Ubatuba',
   },
+];
+
+const carouselCards = [
+  { title: 'Passeio de Lancha', imageUrl: '/images/hero-carousel/slide-1.avif', alt: 'Lancha navegando em águas cristalinas em Ubatuba' },
+  { title: 'Litoral Norte SP',  imageUrl: '/images/hero-carousel/slide-2.avif', alt: 'Enseada de águas claras em Ubatuba' },
+  { title: 'Ilha dos Porcos',   imageUrl: '/images/hero-carousel/slide-3.avif', alt: 'Praia cercada pela Mata Atlântica em Ubatuba' },
+  { title: 'Pôr do Sol no Mar', imageUrl: '/images/hero-carousel/slide-4.avif', alt: 'Final de tarde navegando em Ubatuba' },
+  { title: 'Passeio Família',   imageUrl: '/images/hero-carousel/slide-5.avif', alt: 'Passeio de lancha para famílias e grupos em Ubatuba' },
 ];
 
 const menuItems = [
@@ -182,52 +191,65 @@ export function HeroSection() {
             className="hidden md:block absolute inset-0 z-0 bg-[linear-gradient(to_right,rgba(6,36,46,0.86)_0%,rgba(6,36,46,0.56)_46%,rgba(6,36,46,0.08)_74%),linear-gradient(to_top,rgba(6,36,46,0.78)_0%,rgba(6,36,46,0.36)_18%,rgba(6,36,46,0)_42%)]"
           />
 
-          {/* Conteúdo principal da Hero: sem cards sobrepostos ao texto */}
-          <div className="relative z-10 flex-1 flex flex-col justify-between lg:justify-center w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-6 lg:pt-28 lg:pb-12">
-            <div className="flex flex-1 flex-col justify-between lg:flex-none w-full max-w-2xl text-left text-white">
-              {/* Bloco Superior: eyebrow + H1 + subtítulo */}
-              <div>
-                <p className="inline-flex items-center gap-2 rounded-full border border-[#F2A463]/35 bg-[#06242E]/70 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#F7D7BA] backdrop-blur-md">
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#F2A463]" aria-hidden="true" />
-                  <span>{HERO_DATA.eyebrow}</span>
-                </p>
+          {/* Conteúdo principal da Hero: texto à esquerda + carrossel de cards à direita no desktop */}
+          <div className="relative z-10 flex-1 flex flex-col justify-between lg:flex-row lg:items-center w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-6 lg:pt-28 lg:pb-12">
+            <div className="flex flex-1 flex-col justify-between lg:flex-row lg:items-end lg:justify-between lg:gap-12 w-full">
+              <div className="flex flex-1 flex-col justify-between lg:flex-none w-full max-w-xl lg:w-1/2 text-left text-white">
+                {/* Bloco Superior: eyebrow + H1 + subtítulo */}
+                <div>
+                  <p className="inline-flex items-center gap-2 rounded-full border border-[#F2A463]/35 bg-[#06242E]/70 px-3.5 py-1.5 text-xs font-medium tracking-wide text-[#F7D7BA] backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#F2A463]" aria-hidden="true" />
+                    <span>{HERO_DATA.eyebrow}</span>
+                  </p>
 
-                <h1 className="mt-4 font-heading text-balance text-3xl sm:text-4xl font-light tracking-[-0.025em] leading-[1.08] md:text-5xl xl:text-[3.5rem] drop-shadow-lg">
-                  {HERO_DATA.h1}
-                </h1>
+                  <h1 className="mt-4 font-heading text-balance text-3xl sm:text-4xl font-light tracking-[-0.025em] leading-[1.08] md:text-5xl xl:text-[3.4rem] drop-shadow-lg">
+                    {HERO_DATA.h1}
+                  </h1>
 
-                <p className="mt-4 sm:mt-5 text-[15px] sm:text-lg leading-relaxed text-white/92 drop-shadow-md max-w-xl">
-                  {HERO_DATA.subtitle}
-                </p>
-              </div>
-
-              {/* Bloco Inferior: 2 botões (Reservar pelo WhatsApp + Ver roteiro) */}
-              <div className="mt-auto pt-36 sm:pt-44 lg:pt-0 lg:mt-8">
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
-                  <a
-                    href={heroWaHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cta-origin="hero"
-                    onClick={() => trackWhatsAppClick('hero')}
-                    className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-[#C86428] hover:bg-[#B0531C] px-7 text-sm sm:text-base font-semibold text-white shadow-xl shadow-[#06242E]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2A463] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06242E]"
-                  >
-                    <Icon name="contato-whatsapp" size={20} variant="solto" accentColor="#F7D7BA" />
-                    <span>{HERO_DATA.ctaPrimary}</span>
-                  </a>
-
-                  <a
-                    href="#roteiro"
-                    className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full border border-white/35 bg-[#06242E]/45 hover:bg-[#06242E]/70 backdrop-blur-md px-7 text-sm sm:text-base font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2A463]"
-                  >
-                    <Icon name="carta-nautica" size={20} variant="solto" accentColor="#F2A463" />
-                    <span>{HERO_DATA.ctaSecondary}</span>
-                  </a>
+                  <p className="mt-4 sm:mt-5 text-[15px] sm:text-lg leading-relaxed text-white/92 drop-shadow-md max-w-lg">
+                    {HERO_DATA.subtitle}
+                  </p>
                 </div>
 
-                <p className="mt-4 text-xs sm:text-sm text-white/85 font-sans tracking-wide">
-                  {HERO_DATA.footerLine}
-                </p>
+                {/* Bloco Inferior: 2 botões (Reservar pelo WhatsApp + Ver roteiro) */}
+                <div className="mt-auto pt-36 sm:pt-44 lg:pt-0 lg:mt-8">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                    <a
+                      href={heroWaHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-cta-origin="hero"
+                      onClick={() => trackWhatsAppClick('hero')}
+                      className="inline-flex h-14 items-center justify-center gap-3 rounded-full bg-[#C86428] hover:bg-[#B0531C] px-7 text-sm sm:text-base font-semibold text-white shadow-xl shadow-[#06242E]/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2A463] focus-visible:ring-offset-2 focus-visible:ring-offset-[#06242E]"
+                    >
+                      <Icon name="contato-whatsapp" size={20} variant="solto" accentColor="#F7D7BA" />
+                      <span>{HERO_DATA.ctaPrimary}</span>
+                    </a>
+
+                    <a
+                      href="#roteiro"
+                      className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full border border-white/35 bg-[#06242E]/45 hover:bg-[#06242E]/70 backdrop-blur-md px-7 text-sm sm:text-base font-medium text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F2A463]"
+                    >
+                      <Icon name="carta-nautica" size={20} variant="solto" accentColor="#F2A463" />
+                      <span>{HERO_DATA.ctaSecondary}</span>
+                    </a>
+                  </div>
+
+                  <p className="mt-4 text-xs sm:text-sm text-white/85 font-sans tracking-wide">
+                    {HERO_DATA.footerLine}
+                  </p>
+                </div>
+              </div>
+
+              {/* Carrossel de Cards à Direita (Desktop — sem sobrepor o texto) */}
+              <div className="hidden lg:flex lg:w-1/2 justify-end overflow-hidden">
+                <div className="w-full overflow-hidden">
+                  <Marquee className="[--duration:42s] [--gap:1.25rem]" fade={true} fadeAmount={12}>
+                    {carouselCards.map((card, idx) => (
+                      <HeroMarqueeCard key={idx} card={card} />
+                    ))}
+                  </Marquee>
+                </div>
               </div>
             </div>
           </div>
@@ -241,6 +263,26 @@ export function HeroSection() {
     </>
   );
 }
+
+const HeroMarqueeCard = ({ card }: { card: { title: string; imageUrl: string; alt: string } }) => (
+  <div className="relative w-52 h-68 xl:w-60 xl:h-76 rounded-2xl overflow-hidden shadow-2xl flex-shrink-0 border border-white/15 group">
+    <img
+      src={card.imageUrl}
+      alt={card.alt}
+      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+      loading="eager"
+    />
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 bg-gradient-to-t from-[#06242E]/85 via-transparent to-transparent"
+    />
+    <div className="absolute bottom-4 left-4 right-4">
+      <p className="font-heading text-base font-light text-white tracking-wide drop-shadow">
+        {card.title}
+      </p>
+    </div>
+  </div>
+);
 
 const Logo = ({ className }: { className?: string }) => {
   return (
