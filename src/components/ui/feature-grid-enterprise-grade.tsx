@@ -1,13 +1,11 @@
-import React from 'react';
+import React from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
-import { ShieldCheck, Compass, Sparkles } from 'lucide-react';
-
-type IconType = React.ElementType | React.FunctionComponent<React.SVGProps<SVGSVGElement>>;
+import { Icon, type NauticalIconName } from "@/components/ui/nautical-icon";
 
 export interface FeatureItem {
   id: string;
-  icon: IconType;
+  icon: NauticalIconName;
   eyebrow: string;
   title: string;
   description: string;
@@ -22,66 +20,64 @@ export interface FeatureGridProps {
 
 const defaultFeatures: FeatureItem[] = [
   {
-    id: "comfort",
-    icon: Sparkles,
-    eyebrow: "Estrutura a bordo",
-    title: "Conforto & Lazer Completo",
+    id: "triton",
+    icon: "lancha",
+    eyebrow: "Embarcação própria",
+    title: "Triton 26 para até 11 pessoas",
     description:
-      "Nossa lancha Triton 26 é equipada com som bluetooth de alta definição, churrasqueira a bordo sob consulta, ducha de água doce, cooler térmico espaçoso e cabine para descanso confortável.",
+      "Lancha regularizada para transporte de passageiros, com espaço confortável para famílias, casais ou grupos de amigos navegarem com tranquilidade.",
   },
   {
     id: "crew",
-    icon: Compass,
-    eyebrow: "Tripulação local",
-    title: "Marinheiro Experiente",
+    icon: "bone-capitao",
+    eyebrow: "Tripulação habilitada",
+    title: "Marinheiros MAC e ESEP",
     description:
-      "Profissional habilitado pela Marinha do Brasil, conhecedor de cada segredo, praia isolada e enseada tranquila do litoral norte de Ubatuba.",
+      "Condução por marinheiros habilitados MAC e ESEP, conhecedores das enseadas, marés e condições de navegação da região de Ubatuba.",
   },
   {
-    id: "security",
-    icon: ShieldCheck,
-    eyebrow: "Navegação segura",
-    title: "Segurança em 1º Lugar",
+    id: "attendance",
+    icon: "carta-nautica",
+    eyebrow: "Atendimento direto",
+    title: "Roteiro e fotos pelo WhatsApp",
     description:
-      "Embarcação própria inspecionada regularmente, equipada com todos os itens de salvatagem homologados e monitoramento constante para sua total tranquilidade.",
+      "Antes de confirmar sua data, você recebe o roteiro detalhado, fotos reais da lancha e todas as explicações sobre o passeio sem intermediários.",
   },
 ];
 
 const FeatureGrid: React.FC<FeatureGridProps> = ({
   features = defaultFeatures,
-  sectionTitle = "A melhor estrutura do Litoral Norte",
-  sectionSubtitle = "Nossa lancha Triton 26 e tripulação estão preparadas para oferecer uma experiência inesquecível e segura em Ubatuba.",
+  sectionTitle = "Estrutura a bordo e condução regularizada",
+  sectionSubtitle = "Cada detalhe da lancha Triton 26 e da nossa equipe pensado para um dia tranquilo nas ilhas e piscinas naturais de Ubatuba.",
   className,
 }) => {
-  if (!features || features.length === 0) {
-    return null;
-  }
+  if (!features || features.length === 0) return null;
 
   const displayFeatures = features.slice(0, 3);
 
   return (
     <section
-      className={cn("py-16 sm:py-24 text-[#0B2530]", className)}
+      className={cn("py-14 sm:py-20 text-[#0B2530]", className)}
       role="region"
-      aria-label={sectionTitle ? `Diferenciais: ${sectionTitle}` : "Diferenciais do Serviço"}
+      aria-label="Diferenciais da RF Turismo"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         {(sectionTitle || sectionSubtitle) && (
-          <div className="text-left md:text-right max-w-3xl md:ml-auto mb-12 sm:mb-16">
+          <div className="text-left max-w-2xl mb-10 sm:mb-14">
             {sectionTitle && (
-              <h2 className="font-heading font-light tracking-[-0.025em] text-3xl sm:text-4xl md:text-5xl text-[#0B2530] drop-shadow-sm">
+              <h2 className="font-heading font-light tracking-[-0.025em] text-3xl sm:text-4xl md:text-5xl text-[#0B2530]">
                 {sectionTitle}
               </h2>
             )}
             {sectionSubtitle && (
-              <p className="mt-4 text-base sm:text-lg font-sans text-[#4B6570]">
+              <p className="mt-4 text-base sm:text-lg font-sans text-[#4B6570] leading-relaxed">
                 {sectionSubtitle}
               </p>
             )}
           </div>
         )}
 
-        {/* Cards escuros (#0B2530) com acento cobre náutico (#C86428 / #F2A463) */}
+        {/* Cards escuros (#0B2530) com Opção B — Anel Fino de Vigia */}
         <div
           className="flex overflow-x-auto gap-5 pb-6 -mx-6 px-6 scroll-smooth snap-x snap-mandatory scrollbar-hide md:grid md:grid-cols-3 md:gap-8 md:overflow-x-visible md:pb-0 md:mx-0 md:px-0"
           role="list"
@@ -89,14 +85,18 @@ const FeatureGrid: React.FC<FeatureGridProps> = ({
           {displayFeatures.map((feature) => (
             <Card
               key={feature.id}
-              className="group flex flex-col h-full p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:border-[#C86428]/55 focus-within:ring-2 focus-within:ring-[#C86428] focus-within:ring-offset-2 bg-[#0B2530] text-white border border-white/10 rounded-3xl shadow-lg snap-center shrink-0 w-[85vw] sm:w-[58vw] md:w-auto"
+              className="group flex flex-col h-full p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:border-[#F2A463]/45 bg-[#0B2530] text-white border border-white/10 rounded-3xl shadow-lg snap-center shrink-0 w-[85vw] sm:w-[58vw] md:w-auto"
               role="listitem"
             >
               <CardHeader className="p-0 pb-4">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-11 h-11 rounded-2xl flex items-center justify-center bg-[#C86428]/20 border border-[#F2A463]/30 text-[#F2A463] group-hover:scale-105 transition-transform duration-300">
-                    <feature.icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                  </div>
+                <div className="flex items-center gap-3.5 mb-4">
+                  <Icon
+                    name={feature.icon}
+                    size={24}
+                    variant="vigia"
+                    accentColor="#F2A463"
+                    className="text-white"
+                  />
                   <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F2A463]">
                     {feature.eyebrow}
                   </span>

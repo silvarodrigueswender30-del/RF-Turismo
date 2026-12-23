@@ -1,109 +1,59 @@
-"use client"
+"use client";
 
-import React from "react"
-import { Swiper, SwiperSlide } from "swiper/react"
+import React from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/effect-coverflow";
+import "swiper/css/pagination";
+import { Autoplay, EffectCoverflow, Pagination } from "swiper/modules";
 
-// Import Swiper styles
-import "swiper/css"
-import "swiper/css/effect-coverflow"
-import "swiper/css/pagination"
-
-import {
-  Autoplay,
-  EffectCoverflow,
-  Pagination,
-} from "swiper/modules"
-
-// Imagens copiadas do Nativo Turismo (momentos reais de clientes)
+// Fotos reais de clientes da própria RF Turismo (confirmadas e autorizadas pelo titular)
 const baseImages = [
-  { src: "/images/galeria/clientes/cliente-1.avif", alt: "Família aproveitando o passeio de lancha em Ubatuba" },
-  { src: "/images/galeria/clientes/cliente-2.avif", alt: "Casal sorrindo durante roteiro náutico em Ubatuba" },
-  { src: "/images/galeria/clientes/cliente-3.avif", alt: "Mergulho livre nas águas cristalinas de Ubatuba" },
-  { src: "/images/galeria/clientes/cliente-4.avif", alt: "Grupo de amigos na lancha privativa RF Turismo" },
-  { src: "/images/galeria/clientes/cliente-5.avif", alt: "Clientes relaxando na areia da praia" },
-  { src: "/images/galeria/clientes/cliente-6.avif", alt: "Turistas explorando as ilhas em Ubatuba" },
-  { src: "/images/galeria/clientes/cliente-7.avif", alt: "Vista panorâmica durante o passeio" },
-  { src: "/images/galeria/clientes/cliente-8.avif", alt: "Momentos especiais no mar de Ubatuba" },
-  { src: "/images/galeria/clientes/cliente-9.avif", alt: "Pôr do sol durante passeio de lancha em Ubatuba" },
-]
+  { src: "/images/galeria/clientes/cliente-1.avif", alt: "Família aproveitando o passeio de lancha da RF Turismo em Ubatuba" },
+  { src: "/images/galeria/clientes/cliente-2.avif", alt: "Casal durante o roteiro de lancha em Ubatuba" },
+  { src: "/images/galeria/clientes/cliente-3.avif", alt: "Banho e mergulho livre nas águas claras de Ubatuba" },
+  { src: "/images/galeria/clientes/cliente-4.avif", alt: "Grupo de amigos a bordo da lancha da RF Turismo" },
+  { src: "/images/galeria/clientes/cliente-5.avif", alt: "Parada na areia durante o passeio pelas ilhas de Ubatuba" },
+  { src: "/images/galeria/clientes/cliente-6.avif", alt: "Passageiros explorando as enseadas de Ubatuba" },
+  { src: "/images/galeria/clientes/cliente-7.avif", alt: "Vista do mar durante o passeio de lancha" },
+  { src: "/images/galeria/clientes/cliente-8.avif", alt: "Dia de descanso no mar de Ubatuba com a RF Turismo" },
+  { src: "/images/galeria/clientes/cliente-9.avif", alt: "Final de tarde no mar de Ubatuba" },
+];
 
-// Array triplicado para garantir buffer de clonagem do loop em qualquer resolução
-// (regra Swiper: total de slides ≥ slides visíveis × 2 + 1)
-const clientImages = [...baseImages, ...baseImages, ...baseImages]
+const clientImages = [...baseImages, ...baseImages, ...baseImages];
 
 export function ClientGallerySection() {
   const css = `
-  .rf-gallery-swiper {
-    width: 100%;
-    padding-bottom: 56px;
-    padding-top: 12px;
-  }
-
+  .rf-gallery-swiper { width: 100%; padding-bottom: 56px; padding-top: 12px; }
   .rf-gallery-swiper .swiper-slide {
-    background-position: center;
-    background-size: cover;
-    width: clamp(220px, 26vw, 320px);
-    height: clamp(290px, 34vw, 420px);
-    border-radius: 20px;
-    overflow: hidden;
+    background-position: center; background-size: cover;
+    width: clamp(220px, 26vw, 320px); height: clamp(290px, 34vw, 420px);
+    border-radius: 20px; overflow: hidden;
   }
-
-  .rf-gallery-swiper .swiper-slide img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  /* Custom Pagination — tokens RF Turismo */
+  .rf-gallery-swiper .swiper-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .rf-gallery-swiper .swiper-pagination-bullet {
-    background-color: rgba(12, 100, 120, 0.20);
-    opacity: 1;
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    transition: all 0.3s ease;
-    margin: 0 4px !important;
+    background-color: rgba(12, 100, 120, 0.22); opacity: 1;
+    width: 8px; height: 8px; border-radius: 999px; transition: all 0.3s ease; margin: 0 4px !important;
   }
-  .rf-gallery-swiper .swiper-pagination-bullet-active {
-    background-color: #2FB8D9;
-    width: 28px;
-    border-radius: 999px;
-  }
-
-  @media (max-width: 639px) {
-    .rf-gallery-swiper .swiper-pagination-bullet {
-      width: 6px;
-      height: 6px;
-      margin: 0 3px !important;
-    }
-    .rf-gallery-swiper .swiper-pagination-bullet-active {
-      width: 22px;
-    }
-    .rf-gallery-swiper {
-      padding-bottom: 40px;
-    }
-  }
-  `
+  .rf-gallery-swiper .swiper-pagination-bullet-active { background-color: #C86428; width: 28px; border-radius: 999px; }
+  `;
 
   return (
-    <section className="w-full pt-8 pb-8 md:pt-12 md:pb-12 overflow-hidden relative">
-      {/* Gradiente superior para transição suave (branco -> transparente descendo) */}
-      <div 
-        className="absolute top-0 left-0 right-0 h-32 md:h-48 pointer-events-none z-0"
-        style={{
-          background: 'linear-gradient(to bottom, #FFFFFF 0%, transparent 100%)'
-        }}
-      />
+    <section
+      aria-labelledby="titulo-galeria"
+      className="w-full pt-12 pb-10 md:pt-16 md:pb-14 overflow-hidden relative"
+    >
       <style>{css}</style>
 
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 mb-8 md:mb-12 relative z-10">
-        <h2 className="font-heading font-light tracking-[-0.025em] text-3xl sm:text-4xl md:text-5xl text-[#0B2530] text-center leading-[1.1] mb-4">
-          Momentos que Nossos Clientes Viveram no Mar
+      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 lg:px-16 mb-8 md:mb-12 relative z-10 text-center">
+        <h2
+          id="titulo-galeria"
+          className="font-heading font-light tracking-[-0.025em] text-3xl sm:text-4xl md:text-5xl text-[#0B2530] leading-[1.1] mb-4"
+        >
+          Momentos no mar com a RF Turismo
         </h2>
-        <p className="font-sans text-base md:text-lg text-[#4B6570] text-center max-w-2xl mx-auto">
-          Cada foto aqui é de uma família que embarcou com a RF Turismo —{" "}
-          <span className="text-[#2FB8D9]">momentos reais</span>, sorrisos reais.
+        <p className="font-sans text-base md:text-lg text-[#4B6570] max-w-2xl mx-auto">
+          Registros reais de famílias, casais e grupos que embarcaram com nossa equipe pelas ilhas de Ubatuba.
         </p>
       </div>
 
@@ -118,29 +68,21 @@ export function ClientGallerySection() {
         slidesPerView="auto"
         spaceBetween={20}
         coverflowEffect={{
-          rotate: 15,
+          rotate: 12,
           stretch: 0,
           depth: 120,
-          modifier: 1.5,
+          modifier: 1,
           slideShadows: false,
         }}
-        autoplay={{
-          delay: 2500,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
-        pagination={{ clickable: true, dynamicBullets: true }}
+        autoplay={{ delay: 3200, disableOnInteraction: false, pauseOnMouseEnter: true }}
+        pagination={{ clickable: true }}
       >
-        {clientImages.map((image, index) => (
-          <SwiperSlide key={index}>
-            <img
-              src={image.src}
-              alt={image.alt}
-              loading="lazy"
-            />
+        {clientImages.map((img, i) => (
+          <SwiperSlide key={i}>
+            <img src={img.src} alt={img.alt} loading="lazy" />
           </SwiperSlide>
         ))}
       </Swiper>
     </section>
-  )
+  );
 }
