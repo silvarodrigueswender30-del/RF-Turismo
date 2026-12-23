@@ -192,8 +192,8 @@ export const ROTEIRO_PARADAS: RoteiroParada[] = [
     resumo: "Pausa maior pé na areia com estrutura e gastronomia local.",
     detalhe:
       "Parada estendida para almoço à beira-mar com opções de restaurantes locais. Almoço opcional, com consumo por conta do cliente.",
-    image: null, // Foto real da Praia da Almada pendente (P-10) — exibe bloco editorial provisório
-    alt: "Praia da Almada em Ubatuba — pausa para almoço pé na areia",
+    image: "/images/galeria/ilhas/praia-da-almada.jpg",
+    alt: "Vista panorâmica da Praia da Almada em Ubatuba com mar calmo e Serra do Mar",
   },
   {
     ordem: "05",
