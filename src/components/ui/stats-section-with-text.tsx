@@ -16,7 +16,7 @@ export function Stats() {
                 Especialistas em transformar um dia em Ubatuba em uma lembrança para a vida toda
               </h2>
               <p className="text-base sm:text-lg max-w-lg leading-relaxed text-slate-600 text-left mt-2 font-sans font-light">
-                A RF Turismo nasceu para oferecer uma forma diferente de conhecer Ubatuba: sem roteiros apertados, sem lotação máxima, sem pressa. Nossa frota própria e nossa tripulação experiente cuidam de cada detalhe — da escolha do melhor horário para cada maré até a parada certa para você aproveitar o mar com calma. Somos uma das poucas operadoras credenciadas para desembarque na Ilha das Couves, e cada passeio pode ser ajustado ao seu ritmo: mais tempo na ilha que você mais gostou, roteiro pensado para crianças, casal ou grupo de amigos, churrasco a bordo — sua experiência, do seu jeito.
+                A RF Turismo nasceu para oferecer uma forma diferente de conhecer Ubatuba: sem roteiros apertados, sem lotação máxima, sem pressa. Nossa frota própria e nossa tripulação experiente cuidam de cada detalhe — da escolha do melhor horário para cada maré até a parada certa para você aproveitar o mar com calma. Somos uma das poucas operadoras credenciadas para desembarque na Ilha das Couves, e cada passeio pode ser ajustado ao seu ritmo: mais tempo na ilha que você mais gostou, roteiro pensado para crianças, casal ou grupo de amigos, churrasco a bordo (nos passeios privativos) — sua experiência, do seu jeito.
               </p>
             </div>
           </div>

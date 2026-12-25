@@ -38,7 +38,7 @@ const BOAT_HIGHLIGHTS = [
   { icon: "grupo" as const, text: "Capacidade para até 11 passageiros" },
   { icon: "escudo-ancora" as const, text: "Regularizada para transporte de passageiros" },
   { icon: "bone-capitao" as const, text: "Conduzida por marinheiros habilitados MAC e ESEP" },
-  { icon: "churrasqueira" as const, text: "Churrasco a bordo opcional (+ R$ 200 pelo preparo)" },
+  { icon: "churrasqueira" as const, text: "Churrasco a bordo opcional — somente privativo (+ R$ 200 pelo preparo)" },
 ] as const;
 
 export function TestimonialSectionDemo() {

@@ -163,11 +163,11 @@ export const ROTEIRO_PARADAS: RoteiroParada[] = [
     tag: "Passagem panorâmica",
     tagDestaque: "padrao",
     icon: "camera",
-    resumo: "Passagem panorâmica junto à fenda natural na rocha, ideal para fotos.",
+    resumo: "Aproximação segura da ilha para fotos e contemplação, sem entrar na fenda.",
     detalhe:
-      "Navegação próxima às formações rochosas e à fenda natural da ilha, com tempo para fotografar o visual a bordo.",
+      "Não entramos na fenda: apenas nos aproximamos da Ilha Rachada para fotos e contemplação, mantendo sempre a distância segura para a navegação.",
     image: "/images/galeria/ilhas/ilha-rachada-rapada.avif",
-    alt: "Formação rochosa e fenda natural na Ilha Rachada em Ubatuba",
+    alt: "Formação rochosa da Ilha Rachada vista do mar em Ubatuba",
   },
   {
     ordem: "03",
@@ -223,6 +223,8 @@ export const VALORES_DATA = {
       "Mesma lancha regularizada e marinheiros habilitados MAC e ESEP",
       "Roteiro completo enviado antes do embarque pelo WhatsApp",
     ],
+    observacao:
+      "Churrasco a bordo não disponível nesta modalidade (somente para passeios privativos).",
   },
   privativo: {
     titulo: "Passeio Privativo",
@@ -235,14 +237,15 @@ export const VALORES_DATA = {
     itens: [
       "Lancha fechada para sua família ou grupo de amigos",
       "Ritmo das paradas combinado com o marinheiro conforme o mar",
-      "Opção de churrasco a bordo com adicional de R$ 200 pelo preparo",
+      "Churrasco a bordo opcional (exclusivo para passeios privativos) — + R$ 200 pelo preparo",
     ],
   },
   adicionais: [
     {
       icon: "churrasqueira" as const,
-      titulo: "Churrasco a bordo (opcional)",
-      texto: "Adicional de R$ 200 pelo preparo. Combine previamente pelo WhatsApp.",
+      titulo: "Churrasco a bordo (somente privativo)",
+      texto:
+        "Opção disponível apenas para passeios privativos (não disponível nos compartilhados). Adicional de R$ 200 pelo preparo; combine previamente pelo WhatsApp.",
     },
     {
       icon: "ilha-palmeira" as const,
@@ -281,7 +284,7 @@ export const FAQ_ITEMS = [
   {
     question: "Quais são as paradas do roteiro de lancha?",
     answer:
-      "O roteiro reúne cinco pontos marcantes: Ilha das Couves (banho e mergulho, desembarque sujeito a autorização), Ilha Rachada (passagem panorâmica pela fenda natural para fotos), Ilha dos Porcos (desembarque cercado pela Mata Atlântica), Praia da Almada (pausa maior para almoço pé na areia) e Ilha do Prumirim (desembarque em águas verde-esmeralda). A ordem exata é confirmada no WhatsApp conforme maré e condições do dia.",
+      "O roteiro reúne cinco pontos marcantes: Ilha das Couves (banho e mergulho, desembarque sujeito a autorização), Ilha Rachada (aproximação para fotos e contemplação, mantendo distância segura para a navegação, sem entrar na fenda), Ilha dos Porcos (desembarque cercado pela Mata Atlântica), Praia da Almada (pausa maior para almoço pé na areia) e Ilha do Prumirim (desembarque em águas verde-esmeralda). A ordem exata é confirmada no WhatsApp conforme maré e condições do dia.",
   },
   {
     question: "Como funciona o almoço na Praia da Almada?",
@@ -291,7 +294,7 @@ export const FAQ_ITEMS = [
   {
     question: "É possível fazer churrasco a bordo da lancha?",
     answer:
-      "Sim. O churrasco a bordo é um serviço opcional com adicional de R$ 200 pelo preparo. Basta avisar na reserva pelo WhatsApp para organizarmos tudo antes do embarque.",
+      "Sim, somente nos passeios privativos (não está disponível nos passeios compartilhados). O churrasco a bordo é um serviço opcional com adicional de R$ 200 pelo preparo. Basta avisar na reserva pelo WhatsApp para organizarmos tudo antes do embarque.",
   },
   {
     question: "Posso levar crianças? Como funcionam os valores?",

@@ -85,6 +85,9 @@ export function PricingSection() {
                   </li>
                 ))}
               </ul>
+              <p className="mt-5 rounded-xl border border-[#0C6478]/15 bg-white px-4 py-3 font-sans text-xs sm:text-sm text-[#4B6570] leading-relaxed">
+                {VALORES_DATA.compartilhado.observacao}
+              </p>
             </div>
 
             <div className="mt-8 pt-2">

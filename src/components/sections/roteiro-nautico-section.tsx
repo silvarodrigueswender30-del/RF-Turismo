@@ -81,7 +81,7 @@ export function RoteiroNauticoSection() {
             O roteiro pelas ilhas e piscinas naturais
           </h2>
           <p className="mt-4 font-sans text-base md:text-lg text-[#4B6570] leading-relaxed max-w-2xl">
-            Cinco paradas selecionadas entre águas cristalinas, fendas rochosas, Mata Atlântica e pausa pé na areia. A sequência exata é confirmada pelo marinheiro conforme maré e condições do dia.
+            Cinco paradas selecionadas entre águas cristalinas, formações rochosas, Mata Atlântica e pausa pé na areia. A sequência exata é confirmada pelo marinheiro conforme maré e condições do dia.
           </p>
         </div>
 
